@@ -43,7 +43,9 @@
       </div>
 
       <div class="flex-between" style="margin-top:var(--space-5);">
-        <span class="text-muted" style="font-size:var(--font-size-xs);">Los datos se validan también en el servidor.</span>
+        <span class="text-muted" style="font-size:var(--font-size-xs);">
+          Los datos se validan también en el servidor.
+        </span>
         <div style="display:flex; gap:var(--space-2);">
           <a href="${pageContext.request.contextPath}/categories" class="btn btn-secondary">Cancelar</a>
           <button type="submit" class="btn btn-primary">Guardar</button>

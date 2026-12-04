@@ -41,6 +41,13 @@ public class CategoryServlet extends BaseServlet {
     private transient CategoryService categoryService;
 
     /**
+     * Creates the servlet. Tomcat instantiates it once.
+     */
+    public CategoryServlet() {
+        super();
+    }
+
+    /**
      * Gets the shared service once, when the container creates the servlet.
      *
      * @throws ServletException never in this implementation

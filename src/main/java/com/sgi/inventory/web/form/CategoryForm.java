@@ -16,6 +16,12 @@ public class CategoryForm {
     private String description = "";
 
     /**
+     * Creates an empty form, used to register a new category.
+     */
+    public CategoryForm() {
+    }
+
+    /**
      * Reads the form fields sent by POST.
      *
      * @param request the request with the form parameters

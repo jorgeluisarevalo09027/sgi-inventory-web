@@ -16,7 +16,9 @@
     <h1 class="page-title"><c:out value="${pageTitle}" /></h1>
     <p class="page-subtitle">
       <c:choose>
-        <c:when test="${lowStockView}">Productos con el stock actual en el mínimo o por debajo, de mayor a menor faltante.</c:when>
+        <c:when test="${lowStockView}">
+          Productos con el stock actual en el mínimo o por debajo, de mayor a menor faltante.
+        </c:when>
         <c:otherwise>Gestiona los productos, precios y niveles de stock de la ferretería.</c:otherwise>
       </c:choose>
     </p>
