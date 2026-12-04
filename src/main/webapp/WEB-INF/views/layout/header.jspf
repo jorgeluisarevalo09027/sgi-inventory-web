@@ -1,0 +1,48 @@
+<%--
+  Page start: <head>, sidebar and top bar. Included statically with
+  <%@ include file="..." %> by every view, after it sets "pageTitle" and "activeMenu".
+--%>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><c:out value="${pageTitle}" /> — SGI Inventarios</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/components.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/layout-app.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo-mark">SGI</span>
+      <span>SGI Inventarios</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <a href="${pageContext.request.contextPath}/products" ${activeMenu eq 'products' ? 'aria-current="page"' : ''}>
+        <span class="nav-icon" aria-hidden="true">&#128230;</span> Productos</a>
+      <a href="${pageContext.request.contextPath}/products?view=low-stock" ${activeMenu eq 'low-stock' ? 'aria-current="page"' : ''}>
+        <span class="nav-icon" aria-hidden="true">&#9888;</span> Stock bajo</a>
+      <a href="${pageContext.request.contextPath}/categories" ${activeMenu eq 'categories' ? 'aria-current="page"' : ''}>
+        <span class="nav-icon" aria-hidden="true">&#127991;</span> Categorías</a>
+      <a href="${pageContext.request.contextPath}/suppliers" ${activeMenu eq 'suppliers' ? 'aria-current="page"' : ''}>
+        <span class="nav-icon" aria-hidden="true">&#128101;</span> Proveedores</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="avatar">SG</span>
+      <div>
+        <div>Ferretería</div>
+        <div class="role">Almacén principal</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button type="button" class="btn btn-secondary btn-sm" data-sidebar-toggle aria-label="Abrir menú">&#9776;</button>
+      <div></div>
+    </header>
+
+    <main class="app-content">

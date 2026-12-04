@@ -1,0 +1,119 @@
+/*
+  Layout de la aplicación interna: sidebar de navegación + topbar + main.
+  Usado por p04-dashboard, p05-inventario, p06-formulario-producto,
+  p07-proveedores, p08-ordenes-compra, p09-movimientos y p10-reportes.
+*/
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--color-navy);
+  color: var(--color-navy-text);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+.sidebar .brand .logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: var(--font-size-sm);
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--color-navy-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+.sidebar nav a:hover {
+  background: var(--color-navy-light);
+  text-decoration: none;
+  color: var(--color-text-inverse);
+}
+.sidebar nav a[aria-current="page"] {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.sidebar nav a .nav-icon { width: 18px; text-align: center; }
+
+.sidebar .sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-navy-light);
+  font-size: var(--font-size-sm);
+}
+.sidebar .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--font-size-xs);
+}
+.sidebar .sidebar-footer .role { color: #94a3b8; font-size: var(--font-size-xs); }
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+}
+.app-topbar {
+  height: var(--topbar-height);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-5);
+}
+.app-content {
+  padding: var(--space-5);
+  flex: 1;
+}
+.app-content .page-title { font-size: var(--font-size-xl); margin-bottom: var(--space-1); }
+.app-content .page-subtitle { color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: var(--space-5); }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    inset: 0 30% 0 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .app-content { padding: var(--space-4); }
+}

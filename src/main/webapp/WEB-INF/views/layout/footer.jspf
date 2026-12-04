@@ -1,0 +1,17 @@
+<%--
+  Page end. Included statically by every view.
+
+  This fragment shows, on purpose, the classic JSP scripting elements:
+  a declaration (<%! ... %>) and expressions (<%= ... %>). They only print the
+  application name and the current year; all view logic uses EL and JSTL.
+--%>
+<%! private static final String APPLICATION_NAME = "SGI Inventory Web"; %>
+    </main>
+    <footer class="app-footer">
+      <%= APPLICATION_NAME %> &middot; SENA ADSO &middot; <%= java.time.Year.now() %>
+    </footer>
+  </div>
+</div>
+<script src="${pageContext.request.contextPath}/js/app.js"></script>
+</body>
+</html>
