@@ -163,6 +163,16 @@ Tomcat toma las variables de la terminal desde la que se inicia: **abra una term
    set "JAVA_HOME=C:\Program Files\Java\jdk-21.0.10"
    ```
 
+3. Si `catalina.bat` muestra `The CATALINA_HOME environment variable is not defined correctly`, defina la variable en la terminal actual con la carpeta de Tomcat:
+
+   ```powershell
+   $env:CATALINA_HOME = "C:\tools\apache-tomcat-10.1.62"
+   ```
+
+   Para guardarla de forma permanente, use `[Environment]::SetEnvironmentVariable('CATALINA_HOME', 'C:\tools\apache-tomcat-10.1.62', 'User')`.
+
+> **Variables que no se ven en la terminal del IDE.** Un IDE (por ejemplo Kiro o VS Code) hereda las variables de entorno con las que se abrió. Si guardó una variable y la terminal integrada no la muestra (`$env:CATALINA_HOME` aparece vacío), cierre el IDE por completo, incluidos sus procesos en segundo plano, y ábralo de nuevo. Mientras tanto, defina las variables con `$env:NOMBRE = "valor"` en esa terminal, incluidas `SGI_DB_USER` y `SGI_DB_PASSWORD`.
+
 ### 6.4 Compilar y desplegar
 
 ```powershell
@@ -171,7 +181,7 @@ copy target\sgi-inventory-web.war C:\tools\apache-tomcat-10.1.62\webapps\
 C:\tools\apache-tomcat-10.1.62\bin\catalina.bat run
 ```
 
-Abra <http://localhost:8080/sgi-inventory-web/>. Tomcat se detiene con **Ctrl+C** en su ventana. Para actualizar la aplicación con Tomcat en marcha, basta con volver a copiar el `war`: Tomcat la redespliega solo.
+Abra <http://localhost:8080/sgi-inventory-web/>. Tomcat se detiene con **Ctrl+C** en su ventana. Para actualizar la aplicación con Tomcat en marcha, basta con ejecutar en otra terminal `mvn clean package` y volver a copiar el `war`: Tomcat la redespliega solo. No ejecute `catalina.bat run` por segunda vez, porque el puerto 8080 ya está ocupado.
 
 ## 7. Formularios, GET y POST
 
