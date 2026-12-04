@@ -33,5 +33,9 @@
 .row-actions button { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 .row-actions .delete { color: var(--color-danger); }
 
+/* ---------- Supplier cell (from P-07) ---------- */
+.provider-cell { display: flex; align-items: center; gap: var(--space-3); }
+.provider-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary-dark); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--font-size-xs); flex-shrink: 0; }
+
 /* ---------- Footer ---------- */
 .app-footer { padding: var(--space-4) var(--space-6); font-size: var(--font-size-xs); color: var(--color-text-muted); border-top: 1px solid var(--color-border); }
