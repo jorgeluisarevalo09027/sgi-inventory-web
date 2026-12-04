@@ -101,6 +101,14 @@
                     <c:param name="id" value="${product.productId}" />
                   </c:url>
                   <a href="${fn:escapeXml(editUrl)}">&#9998; Editar</a>
+                  <%-- Delete: POST form with the CSRF token; the browser asks for confirmation first --%>
+                  <form method="post" action="${pageContext.request.contextPath}/products"
+                        data-confirm="¿Eliminar el producto ${fn:escapeXml(product.name)}?">
+                    <input type="hidden" name="_csrf" value="${fn:escapeXml(sessionScope.csrfToken)}">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="${product.productId}">
+                    <button type="submit" class="delete">&#128465; Eliminar</button>
+                  </form>
                 </td>
               </tr>
             </c:forEach>

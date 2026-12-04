@@ -31,7 +31,8 @@ import java.util.List;
  * <p>POST (form parameters plus the CSRF token):</p>
  * <ul>
  *   <li>{@code action=create} registers a product;</li>
- *   <li>{@code action=update} updates a product.</li>
+ *   <li>{@code action=update} updates a product;</li>
+ *   <li>{@code action=delete} deletes a product.</li>
  * </ul>
  */
 @WebServlet(name = "ProductServlet", urlPatterns = "/products")
@@ -49,6 +50,7 @@ public class ProductServlet extends BaseServlet {
     private static final String ACTION_EDIT = "edit";
     private static final String ACTION_CREATE = "create";
     private static final String ACTION_UPDATE = "update";
+    private static final String ACTION_DELETE = "delete";
     private static final String VIEW_LOW_STOCK = "low-stock";
     private static final String LIST_VIEW = "products/list";
     private static final String FORM_VIEW = "products/form";
@@ -102,6 +104,7 @@ public class ProductServlet extends BaseServlet {
         switch (readText(request, PARAM_ACTION)) {
             case ACTION_CREATE -> create(request, response);
             case ACTION_UPDATE -> update(request, response);
+            case ACTION_DELETE -> delete(request, response);
             default -> response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         }
     }
@@ -187,6 +190,23 @@ public class ProductServlet extends BaseServlet {
             redirect(request, response, PATH, FlashMessage.error(e.getMessage()));
         } catch (ValidationException | DataAccessException e) {
             showFormWithError(request, response, form, e);
+        }
+    }
+
+    private void delete(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        Integer productId = readId(request, PARAM_ID);
+        if (productId == null) {
+            redirect(request, response, PATH, FlashMessage.error("No se encontró el producto solicitado."));
+            return;
+        }
+        try {
+            productService.delete(productId);
+            redirect(request, response, PATH, FlashMessage.success("Producto eliminado."));
+        } catch (NotFoundException | DataAccessException e) {
+            if (e.getClass() == DataAccessException.class) {
+                log("Product delete failed", e);
+            }
+            redirect(request, response, PATH, FlashMessage.error(e.getMessage()));
         }
     }
 
