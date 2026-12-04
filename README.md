@@ -163,22 +163,26 @@ Tomcat toma las variables de la terminal desde la que se inicia: **abra una term
    set "JAVA_HOME=C:\Program Files\Java\jdk-21.0.10"
    ```
 
-3. Si `catalina.bat` muestra `The CATALINA_HOME environment variable is not defined correctly`, defina la variable en la terminal actual con la carpeta de Tomcat:
+3. Defina `CATALINA_HOME` con la carpeta de Tomcat. `catalina.bat` deduce esa carpeta a partir de la **carpeta actual** de la terminal, no de su propia ubicación; si se ejecuta desde la carpeta del proyecto sin esta variable, muestra `The CATALINA_HOME environment variable is not defined correctly`.
+
+   Para la terminal actual:
 
    ```powershell
    $env:CATALINA_HOME = "C:\tools\apache-tomcat-10.1.62"
    ```
 
-   Para guardarla de forma permanente, use `[Environment]::SetEnvironmentVariable('CATALINA_HOME', 'C:\tools\apache-tomcat-10.1.62', 'User')`.
+   Para guardarla de forma permanente, use `[Environment]::SetEnvironmentVariable('CATALINA_HOME', 'C:\tools\apache-tomcat-10.1.62', 'User')` y abra una terminal nueva.
 
 > **Variables que no se ven en la terminal del IDE.** Un IDE (por ejemplo Kiro o VS Code) hereda las variables de entorno con las que se abrió. Si guardó una variable y la terminal integrada no la muestra (`$env:CATALINA_HOME` aparece vacío), cierre el IDE por completo, incluidos sus procesos en segundo plano, y ábralo de nuevo. Mientras tanto, defina las variables con `$env:NOMBRE = "valor"` en esa terminal, incluidas `SGI_DB_USER` y `SGI_DB_PASSWORD`.
 
 ### 6.4 Compilar y desplegar
 
+Desde la carpeta del proyecto, con `CATALINA_HOME` definido:
+
 ```powershell
 mvn clean package
-copy target\sgi-inventory-web.war C:\tools\apache-tomcat-10.1.62\webapps\
-C:\tools\apache-tomcat-10.1.62\bin\catalina.bat run
+Copy-Item target\sgi-inventory-web.war "$env:CATALINA_HOME\webapps\"
+& "$env:CATALINA_HOME\bin\catalina.bat" run
 ```
 
 Abra <http://localhost:8080/sgi-inventory-web/>. Tomcat se detiene con **Ctrl+C** en su ventana. Para actualizar la aplicación con Tomcat en marcha, basta con ejecutar en otra terminal `mvn clean package` y volver a copiar el `war`: Tomcat la redespliega solo. No ejecute `catalina.bat run` por segunda vez, porque el puerto 8080 ya está ocupado.
