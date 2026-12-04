@@ -21,13 +21,17 @@
       <span>SGI Inventarios</span>
     </div>
     <nav aria-label="Navegación principal">
-      <a href="${pageContext.request.contextPath}/products" ${activeMenu eq 'products' ? 'aria-current="page"' : ''}>
+      <a href="${pageContext.request.contextPath}/products"
+         ${activeMenu eq 'products' ? 'aria-current="page"' : ''}>
         <span class="nav-icon" aria-hidden="true">&#128230;</span> Productos</a>
-      <a href="${pageContext.request.contextPath}/products?view=low-stock" ${activeMenu eq 'low-stock' ? 'aria-current="page"' : ''}>
+      <a href="${pageContext.request.contextPath}/products?view=low-stock"
+         ${activeMenu eq 'low-stock' ? 'aria-current="page"' : ''}>
         <span class="nav-icon" aria-hidden="true">&#9888;</span> Stock bajo</a>
-      <a href="${pageContext.request.contextPath}/categories" ${activeMenu eq 'categories' ? 'aria-current="page"' : ''}>
+      <a href="${pageContext.request.contextPath}/categories"
+         ${activeMenu eq 'categories' ? 'aria-current="page"' : ''}>
         <span class="nav-icon" aria-hidden="true">&#127991;</span> Categorías</a>
-      <a href="${pageContext.request.contextPath}/suppliers" ${activeMenu eq 'suppliers' ? 'aria-current="page"' : ''}>
+      <a href="${pageContext.request.contextPath}/suppliers"
+         ${activeMenu eq 'suppliers' ? 'aria-current="page"' : ''}>
         <span class="nav-icon" aria-hidden="true">&#128101;</span> Proveedores</a>
     </nav>
     <div class="sidebar-footer">
@@ -41,7 +45,8 @@
 
   <div class="app-main">
     <header class="app-topbar">
-      <button type="button" class="btn btn-secondary btn-sm" data-sidebar-toggle aria-label="Abrir menú">&#9776;</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-sidebar-toggle
+              aria-label="Abrir menú">&#9776;</button>
       <div></div>
     </header>
 

@@ -41,6 +41,12 @@ public class AppContextListener implements ServletContextListener {
     private static final String MYSQL_DRIVER_CLASS = "com.mysql.cj.jdbc.Driver";
 
     /**
+     * Creates the listener. Tomcat instantiates it when the application starts.
+     */
+    public AppContextListener() {
+    }
+
+    /**
      * Creates the connection factory, the DAOs and the services.
      *
      * @param event event with the servlet context

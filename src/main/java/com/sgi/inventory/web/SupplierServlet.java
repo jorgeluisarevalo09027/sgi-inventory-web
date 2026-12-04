@@ -41,6 +41,13 @@ public class SupplierServlet extends BaseServlet {
     private transient SupplierService supplierService;
 
     /**
+     * Creates the servlet. Tomcat instantiates it once.
+     */
+    public SupplierServlet() {
+        super();
+    }
+
+    /**
      * Gets the shared service once, when the container creates the servlet.
      *
      * @throws ServletException never in this implementation

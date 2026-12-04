@@ -28,6 +28,13 @@ public abstract class BaseServlet extends HttpServlet {
     private static final String ERROR_VIEW = "error";
 
     /**
+     * Creates the servlet. Called by the subclasses.
+     */
+    protected BaseServlet() {
+        super();
+    }
+
+    /**
      * Logs that the container created this servlet. Called once.
      *
      * @throws ServletException never in this implementation

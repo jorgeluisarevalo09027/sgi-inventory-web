@@ -19,6 +19,12 @@ public class SupplierForm {
     private String address = "";
 
     /**
+     * Creates an empty form, used to register a new supplier.
+     */
+    public SupplierForm() {
+    }
+
+    /**
      * Reads the form fields sent by POST.
      *
      * @param request the request with the form parameters

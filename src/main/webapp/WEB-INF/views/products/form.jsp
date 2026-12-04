@@ -45,8 +45,8 @@
 
       <div class="field">
         <label for="description">Descripción</label>
-        <input type="text" id="description" name="description" value="${fn:escapeXml(form.description)}"
-               maxlength="200">
+        <input type="text" id="description" name="description"
+               value="${fn:escapeXml(form.description)}" maxlength="200">
       </div>
 
       <div class="form-row">
@@ -55,7 +55,8 @@
           <select id="category-id" name="categoryId" required>
             <option value="">Seleccionar categoría</option>
             <c:forEach var="category" items="${categories}">
-              <option value="${category.categoryId}" ${form.categoryId eq category.categoryId.toString() ? 'selected' : ''}>
+              <option value="${category.categoryId}"
+                      ${form.categoryId eq category.categoryId.toString() ? 'selected' : ''}>
                 <c:out value="${category.name}" />
               </option>
             </c:forEach>
@@ -66,7 +67,8 @@
           <select id="supplier-id" name="supplierId" required>
             <option value="">Seleccionar proveedor</option>
             <c:forEach var="supplier" items="${suppliers}">
-              <option value="${supplier.supplierId}" ${form.supplierId eq supplier.supplierId.toString() ? 'selected' : ''}>
+              <option value="${supplier.supplierId}"
+                      ${form.supplierId eq supplier.supplierId.toString() ? 'selected' : ''}>
                 <c:out value="${supplier.companyName}" />
               </option>
             </c:forEach>
@@ -85,18 +87,20 @@
         </div>
         <div class="field">
           <label for="current-stock">Stock actual *</label>
-          <input type="number" id="current-stock" name="currentStock" value="${fn:escapeXml(form.currentStock)}"
-                 min="0" step="1" required>
+          <input type="number" id="current-stock" name="currentStock"
+                 value="${fn:escapeXml(form.currentStock)}" min="0" step="1" required>
         </div>
         <div class="field">
           <label for="minimum-stock">Stock mínimo *</label>
-          <input type="number" id="minimum-stock" name="minimumStock" value="${fn:escapeXml(form.minimumStock)}"
-                 min="0" step="1" required>
+          <input type="number" id="minimum-stock" name="minimumStock"
+                 value="${fn:escapeXml(form.minimumStock)}" min="0" step="1" required>
         </div>
       </div>
 
       <div class="flex-between" style="margin-top:var(--space-5);">
-        <span class="text-muted" style="font-size:var(--font-size-xs);">Los datos se validan también en el servidor.</span>
+        <span class="text-muted" style="font-size:var(--font-size-xs);">
+          Los datos se validan también en el servidor.
+        </span>
         <div style="display:flex; gap:var(--space-2);">
           <a href="${pageContext.request.contextPath}/products" class="btn btn-secondary">Cancelar</a>
           <button type="submit" class="btn btn-primary">Guardar</button>

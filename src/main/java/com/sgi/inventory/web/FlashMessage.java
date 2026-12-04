@@ -15,7 +15,9 @@ public final class FlashMessage implements Serializable {
     private static final String TYPE_SUCCESS = "success";
     private static final String TYPE_ERROR = "error";
 
+    /** Kind of message: {@code "success"} or {@code "error"}. */
     private final String type;
+    /** Text shown to the user. */
     private final String text;
 
     private FlashMessage(String type, String text) {
